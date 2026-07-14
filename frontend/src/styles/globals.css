@@ -1,0 +1,41 @@
+/* ByteFlow custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* ByteFlow animations */
+@keyframes bf-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes bf-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes bf-pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--bf-accent-glow); }
+  50% { box-shadow: 0 0 20px 4px var(--bf-accent-glow); }
+}
+
+@keyframes bf-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.bf-shimmer {
+  background: linear-gradient(90deg, var(--bf-surface1) 25%, var(--bf-surface2) 50%, var(--bf-surface1) 75%);
+  background-size: 200% 100%;
+  animation: bf-shimmer 1.5s infinite;
+}
+
+/* Premium gradient text */
+.bf-gradient-text {
+  background: linear-gradient(135deg, #a78bfa, #818cf8, #67e8f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
